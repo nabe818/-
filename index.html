@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+/>
+<title>Campus ID Demo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px 12px 30px;
+  background: #e9ecf3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", sans-serif;
+}
+
+/* カード */
+.phone {
+  width: 100%;
+  max-width: 390px;
+}
+
+.card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #f7f7fa;
+  box-shadow: 0 14px 34px rgba(28,36,66,.18);
+}
+
+/* ヘッダー */
+.header {
+  background: linear-gradient(180deg, #2f2c72, #2a2766);
+  color: white;
+  padding: 14px;
+  position: relative;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.school {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.sample {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 10px;
+  font-weight: 900;
+  opacity: 0.9;
+}
+
+/* 本体 */
+.body {
+  padding: 22px 18px 46px;
+  text-align: center;
+  background: linear-gradient(180deg,#fcfcfe,#f4f6fb);
+}
+
+/* 写真 */
+.photo {
+  width: 130px;
+  height: 170px;
+  margin: 0 auto;
+  background: #e3e5ec;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d6d9e4;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  color: #9aa1b2;
+}
+
+/* 学部 */
+.sub {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* アップロード */
+.upload {
+  margin-top: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 情報 */
+.info {
+  margin-top: 22px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  padding: 6px 0;
+}
+
+.name {
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+}
+
+/* 説明文 */
+.footer-note {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* 固定スタンプ画像 */
+.demo-stamp {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.demo-stamp img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  transform: rotate(-10deg) translate(2px, 2px);
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+}
+
+/* 時刻 */
+.time {
+  margin-top: 26px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  color: #333;
+}
+
+input, button, select, textarea {
+  font-size: 16px;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="phone">
+    <div class="card">
+
+      <div class="header">
+        <div class="header-top">
+          <div>学生証</div>
+          <div>☰</div>
+        </div>
+        <div class="school">昭和医科大学</div>
+      </div>
+
+      <div class="body">
+
+        <div class="photo">
+          <img id="img" alt="プロフィール画像">
+          <div class="placeholder" id="ph">👤</div>
+        </div>
+
+        <div class="sub">
+          2024年4月入学 学部学生<br>
+          医学部 医学科
+        </div>
+
+        <div class="upload" id="uploadBox">
+          <input type="file" id="file" accept="image/*">
+        </div>
+
+        <div class="info">
+          <div class="row">
+            <div>学籍番号:</div>
+            <div>MD12164</div>
+          </div>
+
+          <div class="row">
+            <div>学年:</div>
+            <div>3年次</div>
+          </div>
+
+          <div class="row">
+            <div>氏名:</div>
+            <div class="name">鍋島 圭登</div>
+          </div>
+
+          <div class="row">
+            <div>生年月日:</div>
+            <div>2005年8月18日(20歳)</div>
+          </div>
+
+          <div class="row">
+            <div>発行日:</div>
+            <div>2024年4月1日</div>
+          </div>
+
+          <div class="row">
+            <div>有効期限:</div>
+            <div>2030年3月31日</div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          上記の者は、本学の学生であることを証明する。<br>
+          学校法人昭和医科大学　理事長 　小口勝司
+        </div>
+
+        <div class="demo-stamp">
+          <img src="stamp.png" alt="stamp">
+        </div>
+
+        <div class="time" id="time"></div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+const file = document.getElementById("file");
+const img = document.getElementById("img");
+const ph = document.getElementById("ph");
+const uploadBox = document.getElementById("uploadBox");
+
+file.addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+
+  if (!f.type.startsWith("image/")) {
+    alert("画像ファイルを選んでください。");
+    file.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    img.src = ev.target.result;
+    img.style.display = "block";
+    ph.style.display = "none";
+    uploadBox.classList.add("hidden");
+  };
+  reader.readAsDataURL(f);
+});
+
+/* 固定時刻 */
+function setTime() {
+  const n = new Date();
+  const y = n.getFullYear();
+  const m = String(n.getMonth() + 1).padStart(2, "0");
+  const d = String(n.getDate()).padStart(2, "0");
+  const h = String(n.getHours()).padStart(2, "0");
+  const min = String(n.getMinutes()).padStart(2, "0");
+
+  document.getElementById("time").textContent =
+    `発行時刻：${y}年${m}月${d}日 ${h}:${min}`;
+}
+setTime();
+
+/* iPhone系のピンチ操作を抑える */
+document.addEventListener("gesturestart", function (e) {
+  e.preventDefault();
+});
+
+let lastTouchEnd = 0;
+document.addEventListener("touchend", function (e) {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300) {
+    e.preventDefault();
+  }
+  lastTouchEnd = now;
+}, { passive: false });
+</script>
+
+</body>
+</html>
