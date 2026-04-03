@@ -200,17 +200,13 @@ input, button, select, textarea {
       <div class="body">
 
         <div class="photo">
-          <img id="img" alt="プロフィール画像">
-          <div class="placeholder" id="ph">👤</div>
-        </div>
+  <img id="img" src="character.png" alt="キャラクター画像" style="display:block;">
+  <div class="placeholder" id="ph" style="display:none;">👤</div>
+</div>
 
         <div class="sub">
           2024年4月入学 学部学生<br>
           医学部 医学科
-        </div>
-
-        <div class="upload" id="uploadBox">
-          <input type="file" id="file" accept="image/*">
         </div>
 
         <div class="info">
@@ -261,30 +257,6 @@ input, button, select, textarea {
   </div>
 
 <script>
-const file = document.getElementById("file");
-const img = document.getElementById("img");
-const ph = document.getElementById("ph");
-const uploadBox = document.getElementById("uploadBox");
-
-file.addEventListener("change", e => {
-  const f = e.target.files[0];
-  if (!f) return;
-
-  if (!f.type.startsWith("image/")) {
-    alert("画像ファイルを選んでください。");
-    file.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = ev => {
-    img.src = ev.target.result;
-    img.style.display = "block";
-    ph.style.display = "none";
-    uploadBox.classList.add("hidden");
-  };
-  reader.readAsDataURL(f);
-});
 
 /* 固定時刻 */
 function setTime() {
